@@ -1,0 +1,202 @@
+/* Flappy Bird Arcade - Professional Retro Pixel Stylesheet */
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Outfit:wght@500;700;900&display=swap');
+
+:root {
+  --bg-color: #0b101b;
+  --panel-bg: rgba(15, 23, 42, 0.85);
+  --border-color: #334155;
+  --accent-gold: #fbbf24;
+  --accent-green: #4ade80;
+  --text-primary: #f8fafc;
+  --text-muted: #94a3b8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-color);
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--text-primary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Background animated subtle retro ambient glow */
+body {
+  background: radial-gradient(circle at 50% 30%, #1e293b 0%, #0f172a 60%, #020617 100%);
+}
+
+/* Main Outer Wrapper */
+.arcade-viewport {
+  width: 100%;
+  height: 100%;
+  max-width: 100vw;
+  max-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 12px;
+  position: relative;
+}
+
+/* Game Cabinet Container */
+#game-container {
+  position: relative;
+  width: min(92vw, calc(86vh * (480 / 600)), 480px);
+  aspect-ratio: 480 / 600;
+  background: #0f1026;
+  border-radius: 12px;
+  box-shadow: 
+    0 16px 40px -12px rgba(0, 0, 0, 0.8),
+    0 0 0 2px #334155,
+    0 0 25px rgba(168, 85, 247, 0.25);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* HTML5 Canvas */
+#board {
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: -webkit-crisp-edges;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  cursor: pointer;
+  background-color: #0f1026;
+}
+
+/* Control Overlay Toolbar (Top-Right) */
+.arcade-toolbar {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  gap: 8px;
+  z-index: 20;
+}
+
+.arcade-btn {
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.15s ease-in-out;
+  outline: none;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.35);
+}
+
+.arcade-btn:hover {
+  background: rgba(30, 41, 59, 0.9);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.45);
+}
+
+.arcade-btn:active {
+  transform: translateY(1px);
+  background: rgba(15, 23, 42, 0.95);
+}
+
+.arcade-btn:focus-visible {
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.4);
+}
+
+.arcade-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+/* Controls Hint Bar at Bottom */
+.controls-hint {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.controls-hint .key-badge {
+  background: #1e293b;
+  border: 1px solid #475569;
+  border-bottom: 2px solid #334155;
+  color: #e2e8f0;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 11px;
+}
+
+/* Fullscreen Mode Handling */
+#game-container:fullscreen {
+  width: min(100vw, calc(100vh * (480 / 600))) !important;
+  height: min(100vh, calc(100vw * (600 / 480))) !important;
+  max-width: none !important;
+  max-height: none !important;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+  background-color: #000000;
+}
+
+#game-container:-webkit-full-screen {
+  width: min(100vw, calc(100vh * (480 / 600))) !important;
+  height: min(100vh, calc(100vw * (600 / 480))) !important;
+  max-width: none !important;
+  max-height: none !important;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+  background-color: #000000;
+}
+
+/* Hide hints on small screens or when in fullscreen */
+@media (max-height: 680px) {
+  .controls-hint {
+    display: none;
+  }
+}
+
+@media (max-width: 500px) {
+  .arcade-viewport {
+    padding: 0;
+  }
+  #game-container {
+    border-radius: 0;
+    border: none;
+    width: 100vw;
+    height: calc(100vw * (600 / 480));
+    max-height: 100vh;
+  }
+}
