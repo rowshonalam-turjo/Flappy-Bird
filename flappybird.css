@@ -1,11 +1,10 @@
-/* Flappy Bird Arcade - Professional Retro Pixel Stylesheet */
+/* Flappy Bird Arcade - Responsive Stylesheet */
 
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Outfit:wght@500;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Outfit:wght@500;600;700;900&display=swap');
 
 :root {
-  --bg-color: #0b101b;
-  --panel-bg: rgba(15, 23, 42, 0.85);
-  --border-color: #334155;
+  --bg-color: #090d16;
+  --border-color: #293548;
   --accent-gold: #fbbf24;
   --accent-green: #4ade80;
   --text-primary: #f8fafc;
@@ -19,7 +18,8 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-html, body {
+html,
+body {
   width: 100%;
   height: 100%;
   overflow: hidden;
@@ -31,36 +31,118 @@ html, body {
   align-items: center;
 }
 
-/* Background animated subtle retro ambient glow */
-body {
-  background: radial-gradient(circle at 50% 30%, #1e293b 0%, #0f172a 60%, #020617 100%);
+/* Keyboard Skip Link */
+.skip-link {
+  position: absolute;
+  top: -48px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--accent-gold);
+  color: #090d16;
+  font-weight: 700;
+  font-size: 14px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: top 0.15s ease;
 }
 
-/* Main Outer Wrapper */
-.arcade-viewport {
+.skip-link:focus {
+  top: 12px;
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.page-shell {
   width: 100%;
   height: 100%;
-  max-width: 100vw;
-  max-height: 100vh;
   display: flex;
-  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Main Outer Layout Wrapper */
+.arcade-layout {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
   justify-content: center;
   align-items: center;
   padding: 12px;
   position: relative;
+  overflow: hidden;
+}
+
+/* Center Game Viewport */
+.arcade-viewport {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  max-width: 100%;
+  max-height: 100%;
+  z-index: 10;
+}
+
+/* Ad Sidebars - Pinned Flush to Viewport Left & Right Edges */
+.ad-container {
+  width: 160px;
+  min-width: 160px;
+  height: 300px;
+  min-height: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(51, 65, 85, 0.65);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  overflow: hidden;
+  z-index: 20;
+}
+
+.ad-container-left {
+  left: 0;
+  border-left: none;
+  border-radius: 0 12px 12px 0;
+}
+
+.ad-container-right {
+  right: 0;
+  border-right: none;
+  border-radius: 12px 0 0 12px;
+}
+
+.ad-box {
+  width: 160px;
+  height: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.ad-box iframe {
+  border: none !important;
+  display: block;
 }
 
 /* Game Cabinet Container */
 #game-container {
   position: relative;
-  width: min(92vw, calc(86vh * (480 / 600)), 480px);
+  width: min(92vw, calc((100dvh - 56px) * (480 / 600)), 480px);
   aspect-ratio: 480 / 600;
   background: #0f1026;
   border-radius: 12px;
-  box-shadow: 
-    0 16px 40px -12px rgba(0, 0, 0, 0.8),
-    0 0 0 2px #334155,
-    0 0 25px rgba(168, 85, 247, 0.25);
+  box-shadow:
+    0 18px 44px -12px rgba(0, 0, 0, 0.85),
+    0 0 0 2px #334155;
   overflow: hidden;
   display: flex;
   justify-content: center;
@@ -94,10 +176,10 @@ body {
 }
 
 .arcade-btn {
-  background: rgba(15, 23, 42, 0.72);
+  background: rgba(15, 23, 42, 0.78);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
-  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
   color: #ffffff;
   width: 38px;
   height: 38px;
@@ -106,26 +188,24 @@ body {
   justify-content: center;
   align-items: center;
   cursor: pointer;
-  transition: all 0.15s ease-in-out;
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
   outline: none;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
 }
 
 .arcade-btn:hover {
-  background: rgba(30, 41, 59, 0.9);
-  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(30, 41, 59, 0.94);
+  border-color: rgba(255, 255, 255, 0.52);
   transform: translateY(-1px);
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.45);
 }
 
 .arcade-btn:active {
   transform: translateY(1px);
-  background: rgba(15, 23, 42, 0.95);
 }
 
 .arcade-btn:focus-visible {
   border-color: var(--accent-gold);
-  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.4);
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.45);
 }
 
 .arcade-btn svg {
@@ -134,16 +214,17 @@ body {
   fill: currentColor;
 }
 
-/* Controls Hint Bar at Bottom */
+/* Quick Control Hint at Bottom */
 .controls-hint {
   margin-top: 10px;
   display: flex;
   align-items: center;
-  gap: 12px;
+  justify-content: center;
+  gap: 10px;
   color: var(--text-muted);
   font-size: 13px;
   font-weight: 500;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.4px;
   text-transform: uppercase;
 }
 
@@ -154,7 +235,7 @@ body {
   color: #e2e8f0;
   padding: 2px 7px;
   border-radius: 4px;
-  font-family: monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 11px;
 }
 
@@ -181,7 +262,17 @@ body {
   background-color: #000000;
 }
 
-/* Hide hints on small screens or when in fullscreen */
+/* Hide side ads whenever viewport width < 860px or height < 440px to prevent overlapping game */
+@media (max-width: 860px), (max-height: 440px) {
+  .ad-container {
+    display: none !important;
+  }
+  .arcade-layout {
+    gap: 0;
+    padding: 8px;
+  }
+}
+
 @media (max-height: 680px) {
   .controls-hint {
     display: none;
@@ -189,14 +280,24 @@ body {
 }
 
 @media (max-width: 500px) {
+  .arcade-layout {
+    padding: 0;
+  }
   .arcade-viewport {
     padding: 0;
   }
   #game-container {
     border-radius: 0;
-    border: none;
+    box-shadow: none;
     width: 100vw;
     height: calc(100vw * (600 / 480));
-    max-height: 100vh;
+    max-height: 100dvh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arcade-btn,
+  .skip-link {
+    transition: none;
   }
 }

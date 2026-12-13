@@ -2,45 +2,187 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>Flappy Bird Arcade</title>
-    <meta name="description" content="A polished, responsive HTML5 Canvas Flappy Bird retro arcade game with pixel-art graphics, smooth physics, and classic sound effects." />
-    <meta property="og:title" content="Flappy Bird Arcade" />
-    <meta property="og:description" content="A polished, responsive HTML5 Canvas Flappy Bird retro arcade game with pixel-art graphics, smooth physics, and classic sound effects." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="google-site-verification" content="qqONkIAdIWDgSGUaR_KNmFn3D9E4zvPiJAYAd-8VXY0" />
+    <title>Flappy Bird – Play Free Online Arcade Game</title>
+    <meta
+      name="description"
+      content="Play Flappy Bird online free in your browser. Dodge pixel pipes, collect Mystery Gift Boxes for 2X score or shields, trigger BOOM blasts, and set a high score on desktop or mobile."
+    />
+    <meta
+      name="keywords"
+      content="Flappy Bird game, play Flappy Bird online, free Flappy Bird game, browser-based flying game, Flappy Bird controls and tips, HTML5 arcade game"
+    />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="theme-color" content="#090d16" />
+    <link rel="canonical" href="https://flappybirdgame.ai.studio/" />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+
+    <!-- Favicon & App Icons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <!-- Preload Core Visual Asset -->
+    <link rel="preload" as="image" href="/flappybirdbg.png" />
+
+    <!-- OpenGraph / Facebook -->
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://flappybirdgame.ai.studio/" />
+    <meta property="og:title" content="Flappy Bird – Play Free Online Arcade Game" />
+    <meta
+      property="og:description"
+      content="Play Flappy Bird online free in your browser. Catch Mystery Gift Boxes, trigger BOOM pipe blasts, earn medals, and beat your personal best."
+    />
+    <meta property="og:image" content="https://flappybirdgame.ai.studio/og-preview.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Flappy Bird pixel arcade game featuring Mystery Gift Boxes and BOOM blasts" />
+    <meta property="og:site_name" content="Flappy Bird" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://flappybirdgame.ai.studio/" />
+    <meta name="twitter:title" content="Flappy Bird – Play Free Online Arcade Game" />
+    <meta
+      name="twitter:description"
+      content="Play Flappy Bird online free in your browser. Catch Mystery Gift Boxes, trigger BOOM pipe blasts, and set a new high score."
+    />
+    <meta name="twitter:image" content="https://flappybirdgame.ai.studio/og-preview.jpg" />
+    <meta name="twitter:image:alt" content="Flappy Bird pixel arcade game featuring Mystery Gift Boxes and BOOM blasts" />
+
+    <!-- Schema.org JSON-LD Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://flappybirdgame.ai.studio/#website",
+            "url": "https://flappybirdgame.ai.studio/",
+            "name": "Flappy Bird",
+            "description": "Free browser-based Flappy Bird arcade game playable on desktop and mobile.",
+            "inLanguage": "en"
+          },
+          {
+            "@type": "VideoGame",
+            "@id": "https://flappybirdgame.ai.studio/#game",
+            "name": "Flappy Bird",
+            "url": "https://flappybirdgame.ai.studio/",
+            "image": "https://flappybirdgame.ai.studio/og-preview.jpg",
+            "description": "Play Flappy Bird online for free with crisp HTML5 Canvas pixel graphics, Mystery Gift Boxes, BOOM pipe blasts, keyboard/touch controls, and local high-score tracking.",
+            "genre": ["Arcade", "Action", "Casual"],
+            "gamePlatform": ["Web Browser", "Mobile Browser"],
+            "applicationCategory": "Game",
+            "operatingSystem": "Any",
+            "inLanguage": "en",
+            "playMode": "SinglePlayer",
+            "isAccessibleForFree": true,
+              "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock"
+              }
+          }
+        ]
+      }
+    </script>
+
     <link rel="stylesheet" href="./flappybird.css" />
   </head>
   <body>
-    <main class="arcade-viewport">
-      <div id="game-container">
-        <!-- Floating In-Game HUD Controls -->
-        <header class="arcade-toolbar" aria-label="Game controls">
-          <button id="btn-mute" class="arcade-btn" type="button" aria-label="Toggle Sound" title="Mute/Unmute sound">
-            <!-- Unmuted icon -->
-            <svg id="icon-sound-on" viewBox="0 0 24 24">
-              <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
-            </svg>
-            <!-- Muted icon (hidden initially) -->
-            <svg id="icon-sound-off" viewBox="0 0 24 24" style="display: none;">
-              <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27l4.73 4.73H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
-            </svg>
-          </button>
-        </header>
+    <a class="skip-link" href="#game-container">Skip to Game</a>
 
-        <!-- Canvas Game Viewport (480x600 logical resolution) -->
-        <canvas id="board" width="480" height="600" role="img" aria-label="Flappy Bird game"></canvas>
+    <div class="page-shell">
+      <div class="arcade-layout">
+        <!-- Left Ad Banner Slot (160x300) -->
+        <aside class="ad-container ad-container-left" aria-label="Advertisement Left">
+          <div class="ad-box">
+            <script type="text/javascript">
+              atOptions = {
+                'key' : 'd52800fabb6bd442cf5ca1e98a81e194',
+                'format' : 'iframe',
+                'height' : 300,
+                'width' : 160,
+                'params' : {}
+              };
+            </script>
+            <script type="text/javascript" src="https://www.highrevenueformat.com/d52800fabb6bd442cf5ca1e98a81e194/invoke.js"></script>
+          </div>
+        </aside>
+
+        <!-- Center Game Viewport -->
+        <main class="arcade-viewport" id="play" aria-label="Flappy Bird Online Arcade Game">
+          <div id="game-container">
+            <!-- Floating In-Game HUD Controls -->
+            <header class="arcade-toolbar" aria-label="Game controls">
+              <button
+                id="btn-mute"
+                class="arcade-btn"
+                type="button"
+                aria-label="Mute Sound"
+                title="Mute Sound"
+              >
+                <svg id="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                </svg>
+                <svg id="icon-sound-off" viewBox="0 0 24 24" style="display: none;" aria-hidden="true">
+                  <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27l4.73 4.73H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+                </svg>
+              </button>
+
+              <button
+                id="btn-fullscreen"
+                class="arcade-btn"
+                type="button"
+                aria-label="Toggle Fullscreen"
+                title="Toggle Fullscreen"
+              >
+                <svg id="icon-enter-fullscreen" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
+                </svg>
+                <svg id="icon-exit-fullscreen" viewBox="0 0 24 24" style="display: none;" aria-hidden="true">
+                  <path d="M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z"/>
+                </svg>
+              </button>
+            </header>
+
+            <!-- Canvas Game Viewport (480x600 logical resolution) -->
+            <canvas id="board" width="480" height="600" role="img" aria-label="Flappy Bird arcade canvas"></canvas>
+          </div>
+
+          <!-- Quick Control Badges -->
+          <footer class="controls-hint" aria-label="Quick controls">
+            <span>Fly:</span>
+            <kbd class="key-badge">SPACE</kbd>
+            <kbd class="key-badge">▲</kbd>
+            <kbd class="key-badge">CLICK / TAP</kbd>
+          </footer>
+        </main>
+
+        <!-- Right Ad Banner Slot (160x300) -->
+        <aside class="ad-container ad-container-right" aria-label="Advertisement Right">
+          <div class="ad-box">
+            <script type="text/javascript">
+              atOptions = {
+                'key' : 'd52800fabb6bd442cf5ca1e98a81e194',
+                'format' : 'iframe',
+                'height' : 300,
+                'width' : 160,
+                'params' : {}
+              };
+            </script>
+            <script type="text/javascript" src="https://www.highrevenueformat.com/d52800fabb6bd442cf5ca1e98a81e194/invoke.js"></script>
+          </div>
+        </aside>
       </div>
-
-      <!-- Quick Control Badges -->
-      <footer class="controls-hint" aria-hidden="true">
-        <span>Controls:</span>
-        <span class="key-badge">SPACE</span>
-        <span class="key-badge">▲</span>
-        <span class="key-badge">X</span>
-        <span>or Click / Tap</span>
-      </footer>
-    </main>
+    </div>
 
     <!-- Vanilla Game Engine -->
     <script type="module" src="./flappybird.js"></script>
